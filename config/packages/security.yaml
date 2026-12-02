@@ -35,10 +35,17 @@ security:
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
+    role_hierarchiy:
+        ROLE_ADMIN: ROLE_USER
+        ROLE_SUPER_ADMIN: ROLE_ADMIN
+
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/super-admin, roles: ROLE_SUPER_ADMIN}
+        - { path: ^/mes-reservations, roles: ROLE_USER }
+        - { path: ^/mon-compte, roles: ROLE_USER }
 
 when@test:
     security:
