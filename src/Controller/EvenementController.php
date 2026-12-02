@@ -8,11 +8,19 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class EvenementController extends AbstractController
 {
-    #[Route('/evenement', name: 'app_evenement')]
+    #[Route('/', name: 'app_evenement')]
     public function index(): Response
     {
         return $this->render('evenement/index.html.twig', [
             'controller_name' => 'EvenementController',
+        ]);
+    }
+
+    #[Route('/evenement/{id}', name: 'app_fiche_evenement')]
+    public function ficheEvenement(int $id): Response
+    {
+        return $this->render('evenement/show.html.twig', [
+            'id' => $id,
         ]);
     }
 }
