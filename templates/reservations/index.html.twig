@@ -1,20 +1,45 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ReservationsController!{% endblock %}
+{% block title %}{{ 'nav.my_reservations'|trans }}{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<h1>{{ 'nav.my_reservations'|trans }}</h1>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/evael/cours_coding_B2/rendu_symfony/billeterie/src/Controller/ReservationsController.php</code></li>
-        <li>Your template at <code>C:/Users/evael/cours_coding_B2/rendu_symfony/billeterie/templates/reservations/index.html.twig</code></li>
-    </ul>
-</div>
+{% if reservations is empty %}
+    <p>{{ 'reservation.none'|trans }}</p>
+{% else %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>{{ 'reservation.event'|trans }}</th>
+            <th>{{ 'event.date'|trans }}</th>
+            <th>{{ 'reservation.places'|trans }}</th>
+            <th>{{ 'reservation.amount'|trans }}</th>
+            <th>{{ 'reservation.booked_at'|trans }}</th>
+            <th>{{ 'reservation.state'|trans }}</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for r in reservations %}
+        <tr>
+            <td><a href="{{ path('app_evenement_show', {id: r.evenement.id}) }}">{{ r.evenement.titre }}</a></td>
+            <td>{{ r.evenement.date|date('d/m/Y H:i') }}</td>
+            <td>{{ r.nbPlaces }}</td>
+            <td>{{ r.montant|number_format(2, ',', ' ') }} €</td>
+            <td>{{ r.dateReservation|date('d/m/Y H:i') }}</td>
+            <td>{{ (r.etat ? 'reservation.state_active' : 'reservation.state_cancelled')|trans }}</td>
+            <td>
+                {% if r.etat and r.evenement.date > now %}
+                    <form method="post" action="{{ path('app_reservation_cancel', {id: r.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ r.id) }}">
+                        <button class="btn btn-sm btn-danger">{{ 'reservation.cancel'|trans }}</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
 {% endblock %}

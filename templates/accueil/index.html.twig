@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'nav.home'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'home.title'|trans }}</h1>
+
+{# Filtre par catégorie #}
+<nav class="mb-4">
+    <a class="btn btn-sm {{ categorieActive ? 'btn-outline-primary' : 'btn-primary' }}" href="{{ path('app_home') }}">{{ 'home.all'|trans }}</a>
+    {% for categorie in categories %}
+        <a class="btn btn-sm {{ categorieActive and categorieActive.id == categorie.id ? 'btn-primary' : 'btn-outline-primary' }}"
+           href="{{ path('app_home', {categorie: categorie.id}) }}">{{ categorie.nom }}</a>
+    {% endfor %} {#//boutton filtre#}
+</nav>
+
+{# Liste des événements à venir #}
+<div class="row">
+    {% for evenement in evenements %}
+        <div class="col-md-4 mb-4">
+            <a href="{{ path('app_evenement_show', {id: evenement.id}) }}" class="text-decoration-none text-dark">
+                <div class="card h-100">
+                    <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" class="card-img-top" alt="{{ evenement.titre }}"> //affiche
+                    <div class="card-body">
+                        <h5 class="card-title">{{ evenement.titre }}</h5> //le titre
+                        <p class="mb-1">{{ evenement.date|date('d/m/Y H:i') }}</p> //la date
+                        <p class="mb-1">{{ evenement.lieu }}</p>// le lieu
+                        <p class="mb-1">{% include 'partials/_prix.html.twig' %}</p> //le prix
+                        <span class="badge bg-secondary">{{ evenement.categorie.nom }}</span> //unddd la catégorie
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% else %}
+        <p>{{ 'home.none'|trans }}</p>
+    {% endfor %}
+</div>
+{% endblock %}

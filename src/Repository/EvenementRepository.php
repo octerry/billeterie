@@ -16,6 +16,21 @@ class EvenementRepository extends ServiceEntityRepository
         parent::__construct($registry, Evenement::class);
     }
 
+    public function findUpcoming(?Categorie $categorie = null): array
+    {
+        $qb = $this->createQueryBuilder('e')
+            ->andWhere('e.date >= :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('e.date', 'ASC'); //affiche les evenements dans un ordre chrono
+
+        if ($categorie) {
+            $qb->andWhere('e.categorie = :categorie')
+               ->setParameter('categorie', $categorie); //filtre s'joute a la requete
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
 //    /**
 //     * @return Evenement[] Returns an array of Evenement objects
 //     */
@@ -40,4 +55,15 @@ class EvenementRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    public function findComplets(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->leftJoin('e.reservations', 'r', 'WITH', 'r.etat = true')
+            ->groupBy('e.id')
+            ->having('e.nbPlaces <= COALESCE(SUM(r.nbPlaces), 0)')
+            ->orderBy('e.date', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

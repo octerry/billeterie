@@ -1,16 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello EvenementController!{% endblock %}
-
+{% block title %}{{ 'nav.admin_events'|trans }}{% endblock %}
 
 {% block body %}
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+<h1>{{ 'nav.admin_events'|trans }}</h1>
+<a class="btn btn-success mb-3" href="">{{ 'admin.add'|trans }}</a>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/evael/cours_coding_B2/rendu_symfony/billeterie/src/Controller/EvenementController.php</code></li>
-        <li>Your template at <code>C:/Users/evael/cours_coding_B2/rendu_symfony/billeterie/templates/evenement/index.html.twig</code></li>
-    </ul>
-</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>{{ 'form.titre'|trans }}</th>
+            <th>{{ 'event.date'|trans }}</th>
+            <th>{{ 'event.category'|trans }}</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for evenement in evenements %}
+        <tr>
+            <td><a href="{{ path('app_evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a></td> {#la carte (wow)#}
+            <td>{{ evenement.date|date('d/m/Y H:i') }}</td>
+            <td>{{ evenement.categorie.nom }}</td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="{{ path('admin_evenement_edit', {id: evenement.id}) }}">{{ 'event.edit'|trans }}</a>
+                {% if is_granted('ROLE_SUPER_ADMIN') %}
+                    <a class="btn btn-sm btn-info" href="{{ path('super_admin_reservations', {id: evenement.id}) }}">{{ 'super.reservations'|trans }}</a>
+                {% endif %}
+                <form method="post" action="{{ path('admin_evenement_delete', {id: evenement.id}) }}" class="d-inline"
+                      onsubmit="return confirm('{{ 'event.confirm_delete'|trans|e('js') }}')">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id) }}">
+                    <button class="btn btn-sm btn-danger">{{ 'event.delete'|trans }}</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
 {% endblock %}
