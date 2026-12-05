@@ -87,13 +87,11 @@ class EvenementController extends AbstractController
         ]);
     }
 
-    /** Suppression d'un événement (l'affiche est supprimée par le callback Doctrine) */
+    /** Suppression d'un événement (l'affiche est supprimée par App\EventListener\EvenementAfficheListener) */
     #[Route('/{id}/supprimer', name: 'admin_evenement_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
     public function delete(Evenement $evenement, Request $request, EntityManagerInterface $em): Response
     {
         if ($this->isCsrfTokenValid('delete' . $evenement->getId(), $request->getPayload()->getString('_token'))) {
-            // Fournit le dossier à l'entité pour le LifecycleCallback
-            $evenement->setUploadDir($this->affichesDirectory);
             $em->remove($evenement);
             $em->flush();
             $this->addFlash('success', 'flash.event.deleted');

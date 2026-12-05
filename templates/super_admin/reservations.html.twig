@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'super.reservations'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'super.reservations'|trans }} : {{ evenement.titre }}</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>{{ 'super.user'|trans }}</th>
+            <th>{{ 'reservation.places'|trans }}</th>
+            <th>{{ 'reservation.booked_at'|trans }}</th>
+            <th>{{ 'reservation.state'|trans }}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for r in evenement.reservations %}
+        <tr>
+            <td>{{ r.utilisateur.prenom }} {{ r.utilisateur.nom }}</td>
+            <td>{{ r.nbPlaces }}</td>
+            <td>{{ r.dateReservation|date('d/m/Y H:i') }}</td>
+            <td>{{ (r.etat ? 'reservation.state_active' : 'reservation.state_cancelled')|trans }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4">{{ 'reservation.none'|trans }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a class="btn btn-secondary" href="{{ path('admin_evenement_index') }}">{{ 'form.back'|trans }}</a>
+{% endblock %}

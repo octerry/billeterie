@@ -1,9 +1,52 @@
 {% extends 'base.html.twig' %}
- 
-{% block title %}Hello CategoryController!{% endblock %}
- 
+
+{% block title %}{{ evenement.titre }}{% endblock %}
+
 {% block body %}
-<div class="example-wrapper">
-    <h1>Id : {{ id }}</h1>
+<div class="row">
+    <div class="col-md-4">
+        {% if evenement.affiche %}
+            <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" class="img-fluid rounded" alt="{{ evenement.titre }}">
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <h1>{{ evenement.titre }}</h1>
+        <span class="badge bg-secondary mb-3">{{ evenement.categorie.nom }}</span>
+
+        <p><strong>{{ 'event.date'|trans }} :</strong> {{ evenement.date|date('d/m/Y H:i') }}</p>
+        <p><strong>{{ 'event.place'|trans }} :</strong> {{ evenement.lieu }}</p>
+        <p><strong>{{ 'event.price'|trans }} :</strong> {% include 'partials/_prix.html.twig' %}</p>
+        {# Traduction ICU : gère "aucune place", "1 place" et "plusieurs places" #}
+        <p><strong>{{ 'event.remaining'|trans({count: evenement.placesRestantes}) }}</strong></p>
+
+        {% if evenement.description %}
+            <p>{{ evenement.description|nl2br }}</p>
+        {% endif %}
+
+        {# Réservation : réservée aux internautes connectés, si l'événement n'est pas passé et qu'il reste des places #}
+        {% if evenement.passe %}
+            <div class="alert alert-secondary">{{ 'event.past'|trans }}</div>
+        {% elseif evenement.placesRestantes > 0 %}
+            {% if app.user %}
+                {{ form_start(form) }}
+                    {{ form_row(form.nbPlaces, {attr: {min: 1, max: evenement.placesRestantes}}) }}
+                    <button type="submit" class="btn btn-primary">{{ 'reservation.book'|trans }}</button>
+                {{ form_end(form) }}
+            {% else %}
+                <a class="btn btn-outline-primary" href="{{ path('app_login') }}">{{ 'reservation.login_to_book'|trans }}</a>
+            {% endif %}
+        {% endif %}
+
+        {# Actions d'administration #}
+        {% if is_granted('ROLE_ADMIN') %}
+            <hr>
+            <a class="btn btn-warning" href="{{ path('admin_evenement_edit', {id: evenement.id}) }}">{{ 'event.edit'|trans }}</a>
+            <form method="post" action="{{ path('admin_evenement_delete', {id: evenement.id}) }}" class="d-inline"
+                  onsubmit="return confirm('{{ 'event.confirm_delete'|trans|e('js') }}')">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id) }}">
+                <button class="btn btn-danger">{{ 'event.delete'|trans }}</button>
+            </form>
+        {% endif %}
+    </div>
 </div>
 {% endblock %}

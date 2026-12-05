@@ -60,7 +60,7 @@ class AccueilController extends AbstractController
             }
         }
 
-        return $this->render('home/show.html.twig', [
+        return $this->render('evenement/show.html.twig', [
             'evenement' => $evenement,
             'form' => $form,
         ]);

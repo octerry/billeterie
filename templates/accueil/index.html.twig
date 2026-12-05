@@ -11,22 +11,24 @@
     {% for categorie in categories %}
         <a class="btn btn-sm {{ categorieActive and categorieActive.id == categorie.id ? 'btn-primary' : 'btn-outline-primary' }}"
            href="{{ path('app_home', {categorie: categorie.id}) }}">{{ categorie.nom }}</a>
-    {% endfor %} {#//boutton filtre#}
+    {% endfor %}
 </nav>
 
-{# Liste des événements à venir #}
+{# Liste des événements à venir : affiche, titre, date, lieu, prix, catégorie #}
 <div class="row">
     {% for evenement in evenements %}
         <div class="col-md-4 mb-4">
             <a href="{{ path('app_evenement_show', {id: evenement.id}) }}" class="text-decoration-none text-dark">
                 <div class="card h-100">
-                    <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" class="card-img-top" alt="{{ evenement.titre }}"> //affiche
+                    {% if evenement.affiche %}
+                        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" class="card-img-top" alt="{{ evenement.titre }}">
+                    {% endif %}
                     <div class="card-body">
-                        <h5 class="card-title">{{ evenement.titre }}</h5> //le titre
-                        <p class="mb-1">{{ evenement.date|date('d/m/Y H:i') }}</p> //la date
-                        <p class="mb-1">{{ evenement.lieu }}</p>// le lieu
-                        <p class="mb-1">{% include 'partials/_prix.html.twig' %}</p> //le prix
-                        <span class="badge bg-secondary">{{ evenement.categorie.nom }}</span> //unddd la catégorie
+                        <h5 class="card-title">{{ evenement.titre }}</h5>
+                        <p class="mb-1">{{ evenement.date|date('d/m/Y H:i') }}</p>
+                        <p class="mb-1">{{ evenement.lieu }}</p>
+                        <p class="mb-1">{% include 'partials/_prix.html.twig' %}</p>
+                        <span class="badge bg-secondary">{{ evenement.categorie.nom }}</span>
                     </div>
                 </div>
             </a>

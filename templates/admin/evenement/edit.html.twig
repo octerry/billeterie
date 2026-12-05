@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'event.edit'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'event.edit'|trans }} : {{ evenement.titre }}</h1>
+{% include 'admin/evenement/_form.html.twig' %}
+{% endblock %}
