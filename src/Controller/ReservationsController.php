@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** Réservations de l'internaute connecté */
 #[Route('/mes-reservations')]
@@ -29,7 +30,7 @@ final class ReservationsController extends AbstractController
 
     /** Annulation d'une réservation (protégée par jeton CSRF) : l'état passe à false */
     #[Route('/{id}/annuler', name: 'app_reservation_cancel', methods: ['POST'], requirements: ['id' => '\d+'])]
-    public function cancel(Reservation $reservation, Request $request, EntityManagerInterface $em): Response
+    public function cancel(Reservation $reservation, Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         // On ne peut annuler que ses propres réservations
         if ($reservation->getUtilisateur() !== $this->getUser()) {
@@ -37,13 +38,13 @@ final class ReservationsController extends AbstractController
         }
 
         if (!$this->isCsrfTokenValid('cancel' . $reservation->getId(), $request->getPayload()->getString('_token'))) {
-            $this->addFlash('danger', 'flash.csrf_invalid');
+            $this->addFlash('danger', $translator->trans('flash.csrf_invalid'));
         } elseif (!$reservation->isEtat() || $reservation->getEvenement()->isPasse()) {
-            $this->addFlash('danger', 'flash.reservation.cancel_impossible');
+            $this->addFlash('danger', $translator->trans('flash.reservation.cancel_impossible'));
         } else {
             $reservation->setEtat(false);
             $em->flush();
-            $this->addFlash('success', 'flash.reservation.cancelled');
+            $this->addFlash('success', $translator->trans('flash.reservation.cancelled'));
         }
 
         return $this->redirectToRoute('app_mes_reservations');

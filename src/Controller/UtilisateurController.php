@@ -11,11 +11,12 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class UtilisateurController extends AbstractController
 {
     #[Route('/mon-compte', name: 'form_compte')]
-    public function index(Request $request, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $entityManager): Response
+    public function index(Request $request, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $entityManager, TranslatorInterface $translator): Response
     {
         $utilisateur = $this->getUser();
         $edittingForm = $this->createForm(EdittingUserType::class, $utilisateur);
@@ -27,20 +28,20 @@ final class UtilisateurController extends AbstractController
             $entityManager->persist($utilisateur);
             $entityManager->flush();
 
-            $this->addFlash('success', 'flash.user.edit_success');
+            $this->addFlash('success', $translator->trans('flash.user.edit_success'));
         }
         else {
-            $this->addFlash('danger', 'flash.user.edit_fail');
+            $this->addFlash('danger', $translator->trans('flash.user.edit_fail'));
         }
 
         if ($passwordForm->isSubmitted() && $passwordForm->isValid()) {
             $entityManager->persist($utilisateur);
             $entityManager->flush();
 
-            $this->addFlash('success', 'flash.user.edit_success');
+            $this->addFlash('success', $translator->trans('flash.user.edit_success'));
         }
         else {
-            $this->addFlash('danger', 'flash.user.edit_fail');
+            $this->addFlash('danger', $translator->trans('flash.user.edit_fail'));
         }
 
         return $this->render('utilisateur/index.html.twig', [
