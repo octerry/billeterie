@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'category.edit'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'category.edit'|trans }} : {{ categorie.nom }}</h1>
+{% include 'admin/categorie/_form.html.twig' %}
+{% endblock %}

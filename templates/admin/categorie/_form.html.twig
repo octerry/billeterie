@@ -1,0 +1,6 @@
+{# Formulaire commun à l'ajout et à la modification d'une catégorie 🤌#}
+{{ form_start(form) }}
+    {{ form_row(form.nom) }}
+    <button type="submit" class="btn btn-primary">{{ 'form.save'|trans }}</button>
+    <a class="btn btn-secondary" href="{{ path('admin_categorie_index') }}">{{ 'form.back'|trans }}</a>
+{{ form_end(form) }}
