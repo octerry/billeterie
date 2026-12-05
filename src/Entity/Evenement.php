@@ -7,7 +7,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
+/**Événement proposé à la réservation*/
 #[ORM\Entity(repositoryClass: EvenementRepository::class)]
 class Evenement
 {
@@ -17,38 +19,60 @@ class Evenement
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'evenement.titre.not_blank')]
+    #[Assert\Length(max: 255, maxMessage: 'evenement.titre.max_length')]
     private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
-    #[ORM\Column]
+    /** Date et heure de l'événement */
+    #[ORM\Column(type: Types::DATETIME)]
+    #[Assert\NotNull(message: 'evenement.date.not_null')]
     private ?\DateTime $date = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'evenement.lieu.not_blank')]
+    #[Assert\Length(max: 255, maxMessage: 'evenement.lieu.max_length')]
     private ?string $lieu = null;
 
+    /** Nombre total de places de l'événement */
     #[ORM\Column]
+    #[Assert\NotNull(message: 'evenement.nb_places.not_null')]
+    #[Assert\Positive(message: 'evenement.nb_places.positive')]
     private ?int $nbPlaces = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'evenement.prix.not_null')]
+    #[Assert\PositiveOrZero(message: 'evenement.prix.positive_or_zero')]
     private ?float $prix = null;
 
+    /** Nom du fichier de l'affiche (le fichier est stocké dans public/uploads/affiches) */
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $affiche = null;
 
-    /**
-     * @var Collection<int, Categorie>
-     */
-    #[ORM\OneToMany(targetEntity: Categorie::class, mappedBy: 'evenement')]
-    private Collection $categorie;
+    /** Catégorie de l'événement (un événement a une seule catégorie) */
+    #[ORM\ManyToOne(inversedBy: 'evenements')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'evenement.categorie.not_null')]
+    private ?Categorie $categorie = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    /** Date de création : remplie automatiquement, n'apparaît dans aucun formulaire */
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTime $dateCreation = null;
+
+    /** Réservations de l'événement.
+     *
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'evenement', cascade: ['remove'], orphanRemoval: true)]
+    private Collection $reservations;
 
     public function __construct()
     {
-        $this->categorie = new ArrayCollection();
+        $this->reservations = new ArrayCollection();
+        // Date de création stockée automatiquement (c'est genial)
+        $this->dateCreation = new \DateTime();
     }
 
     public function getId(): ?int
@@ -61,7 +85,7 @@ class Evenement
         return $this->titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(?string $titre): static
     {
         $this->titre = $titre;
 
@@ -85,7 +109,7 @@ class Evenement
         return $this->date;
     }
 
-    public function setDate(\DateTime $date): static
+    public function setDate(?\DateTime $date): static
     {
         $this->date = $date;
 
@@ -97,7 +121,7 @@ class Evenement
         return $this->lieu;
     }
 
-    public function setLieu(string $lieu): static
+    public function setLieu(?string $lieu): static
     {
         $this->lieu = $lieu;
 
@@ -109,7 +133,7 @@ class Evenement
         return $this->nbPlaces;
     }
 
-    public function setNbPlaces(int $nbPlaces): static
+    public function setNbPlaces(?int $nbPlaces): static
     {
         $this->nbPlaces = $nbPlaces;
 
@@ -121,7 +145,7 @@ class Evenement
         return $this->prix;
     }
 
-    public function setPrix(float $prix): static
+    public function setPrix(?float $prix): static
     {
         $this->prix = $prix;
 
@@ -140,32 +164,14 @@ class Evenement
         return $this;
     }
 
-    /**
-     * @return Collection<int, Categorie>
-     */
-    public function getCategorie(): Collection
+    public function getCategorie(): ?Categorie
     {
         return $this->categorie;
     }
 
-    public function addCategorie(Categorie $categorie): static
+    public function setCategorie(?Categorie $categorie): static
     {
-        if (!$this->categorie->contains($categorie)) {
-            $this->categorie->add($categorie);
-            $categorie->setEvenement($this);
-        }
-
-        return $this;
-    }
-
-    public function removeCategorie(Categorie $categorie): static
-    {
-        if ($this->categorie->removeElement($categorie)) {
-            // set the owning side to null (unless already changed)
-            if ($categorie->getEvenement() === $this) {
-                $categorie->setEvenement(null);
-            }
-        }
+        $this->categorie = $categorie;
 
         return $this;
     }
@@ -180,5 +186,54 @@ class Evenement
         $this->dateCreation = $dateCreation;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
+    }
+
+    public function addReservation(Reservation $reservation): static
+    {
+        if (!$this->reservations->contains($reservation)) {
+            $this->reservations->add($reservation);
+            $reservation->setEvenement($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReservation(Reservation $reservation): static
+    {
+        if ($this->reservations->removeElement($reservation)) {
+            // Remet l'événement à null côté réservation (sauf s'il a déjà changé du coup...)
+            if ($reservation->getEvenement() === $this) {
+                $reservation->setEvenement(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /* Nombre de places restantes MOINS les places des réservations non annulées (etat = true).*/
+    public function getPlacesRestantes(): int
+    {
+        $placesReservees = 0;
+        foreach ($this->reservations as $reservation) {
+            if ($reservation->isEtat()) {
+                $placesReservees += $reservation->getNbPlaces();
+            }
+        }
+
+        return max(0, (int) $this->nbPlaces - $placesReservees);
+    }
+
+    /** Indique si l'événement est déjà passé */
+    public function isPasse(): bool
+    {
+        return $this->date !== null && $this->date < new \DateTime();
     }
 }

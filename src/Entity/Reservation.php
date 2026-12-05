@@ -5,7 +5,9 @@ namespace App\Entity;
 use App\Repository\ReservationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
+/**Réservation de places pour un événement par un utilisateur*/
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
 class Reservation
 {
@@ -14,21 +16,36 @@ class Reservation
     #[ORM\Column]
     private ?int $id = null;
 
+    /*L'utilisateur réserve*/
     #[ORM\ManyToOne(inversedBy: 'reservations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Utilisateur $utilisateur = null;
 
-    #[ORM\ManyToOne]
+    /*Événement réservé */
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Evenement $evenement = null;
 
+    /*Nombre de places réservées (spectacle flopesque ou pas flopesque, tel est la question)*/
     #[ORM\Column]
+    #[Assert\NotNull(message: 'reservation.nb_places.not_null')]
+    #[Assert\Positive(message: 'reservation.nb_places.positive')]
     private ?int $nbPlaces = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    /*Date de réservation, remplie automatiquement */
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTime $dateReservation = null;
 
-    #[ORM\Column]
-    private ?bool $etat = null;
+    /** État : true = active (par défaut), false = annulée */
+    #[ORM\Column(options: ['default' => true])]
+    private bool $etat = true;
+
+    public function __construct()
+    {
+        // Date de réservation stockée automatiquement, réservation active par défaut
+        $this->dateReservation = new \DateTime();
+        $this->etat = true;
+    }
 
     public function getId(): ?int
     {
@@ -64,7 +81,7 @@ class Reservation
         return $this->nbPlaces;
     }
 
-    public function setNbPlaces(int $nbPlaces): static
+    public function setNbPlaces(?int $nbPlaces): static
     {
         $this->nbPlaces = $nbPlaces;
 
@@ -83,7 +100,7 @@ class Reservation
         return $this;
     }
 
-    public function isEtat(): ?bool
+    public function isEtat(): bool
     {
         return $this->etat;
     }
@@ -93,5 +110,11 @@ class Reservation
         $this->etat = $etat;
 
         return $this;
+    }
+
+    /*Montant de la réservation : nombre de places × prix de l'événement */
+    public function getMontant(): float
+    {
+        return (float) $this->nbPlaces * (float) $this->evenement?->getPrix();
     }
 }
