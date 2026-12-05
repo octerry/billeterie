@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Categorie;
 use App\Entity\Evenement;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -16,11 +17,17 @@ class EvenementRepository extends ServiceEntityRepository
         parent::__construct($registry, Evenement::class);
     }
 
+    /**
+     * Événements à venir (date non passée), du plus proche au plus lointain,
+     * filtrables par catégorie.
+     *
+     * @return Evenement[]
+     */
     public function findUpcoming(?Categorie $categorie = null): array
     {
         $qb = $this->createQueryBuilder('e')
             ->andWhere('e.date >= :now')
-            ->setParameter('now', new \DateTimeImmutable())
+            ->setParameter('now', new \DateTime())
             ->orderBy('e.date', 'ASC'); //affiche les evenements dans un ordre chrono
 
         if ($categorie) {
@@ -31,31 +38,12 @@ class EvenementRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
-//    /**
-//     * @return Evenement[] Returns an array of Evenement objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('e')
-//            ->andWhere('e.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('e.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?Evenement
-//    {
-//        return $this->createQueryBuilder('e')
-//            ->andWhere('e.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
-
+    /**
+     * Requête personnalisée (SUPER_ADMIN) : événements complets, c'est-à-dire dont
+     * la somme des places des réservations non annulées atteint le nombre de places.
+     *
+     * @return Evenement[]
+     */
     public function findComplets(): array
     {
         return $this->createQueryBuilder('e')

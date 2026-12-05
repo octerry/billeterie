@@ -27,7 +27,7 @@ class Evenement
     private ?string $description = null;
 
     /** Date et heure de l'événement */
-    #[ORM\Column(type: Types::DATETIME)]
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     #[Assert\NotNull(message: 'evenement.date.not_null')]
     private ?\DateTime $date = null;
 
