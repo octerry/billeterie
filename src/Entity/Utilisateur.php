@@ -7,9 +7,18 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * Utilisateur du site : sert à la fois de profil (nom, prénom...)
+ * et de compte de connexion pour le composant Security.
+ */
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
-class Utilisateur
+#[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
+#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
+class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -22,16 +31,24 @@ class Utilisateur
     #[ORM\Column(length: 255)]
     private ?string $prenom = null;
 
-    #[ORM\Column(length: 255)]
+    /** Email : sert d'identifiant de connexion (unique) */
+    #[ORM\Column(length: 180)]
     private ?string $email = null;
 
+    /** Mot de passe haché */
     #[ORM\Column(length: 255)]
     private ?string $motDePasse = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $roles = null;
+    /**
+     * Rôles de l'utilisateur (ROLE_ADMIN, ROLE_SUPER_ADMIN...)
+     *
+     * @var list<string>
+     */
+    #[ORM\Column]
+    private array $roles = [];
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    /** Date d'inscription : remplie automatiquement à la création, jamais dans un formulaire */
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTime $dateInscription = null;
 
     /**
@@ -43,6 +60,8 @@ class Utilisateur
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
+        // Date d'inscription stockée automatiquement
+        $this->dateInscription = new \DateTime();
     }
 
     public function getId(): ?int
@@ -86,6 +105,16 @@ class Utilisateur
         return $this;
     }
 
+    /**
+     * Identifiant utilisé par Symfony pour la connexion (ici l'email).
+     *
+     * @see UserInterface
+     */
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
+
     public function getMotDePasse(): ?string
     {
         return $this->motDePasse;
@@ -98,12 +127,33 @@ class Utilisateur
         return $this;
     }
 
-    public function getRoles(): ?string
+    /**
+     * Mot de passe haché, utilisé par Symfony pour vérifier la connexion.
+     *
+     * @see PasswordAuthenticatedUserInterface
+     */
+    public function getPassword(): ?string
     {
-        return $this->roles;
+        return $this->motDePasse;
     }
 
-    public function setRoles(string $roles): static
+    /**
+     * Retourne les rôles, en garantissant que chacun a au moins ROLE_USER.
+     *
+     * @see UserInterface
+     */
+    public function getRoles(): array
+    {
+        $roles = $this->roles;
+        $roles[] = 'ROLE_USER';
+
+        return array_unique($roles);
+    }
+
+    /**
+     * @param list<string> $roles
+     */
+    public function setRoles(array $roles): static
     {
         $this->roles = $roles;
 
@@ -150,5 +200,17 @@ class Utilisateur
         }
 
         return $this;
+    }
+
+    /**
+     * Évite de stocker le hash du mot de passe en clair dans la session
+     * (on n'y garde qu'une empreinte CRC32C, supporté depuis Symfony 7.3).
+     */
+    public function __serialize(): array
+    {
+        $data = (array) $this;
+        $data["\0" . self::class . "\0motDePasse"] = hash('crc32c', (string) $this->motDePasse);
+
+        return $data;
     }
 }
