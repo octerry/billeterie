@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'super.complets'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'super.complets'|trans }}</h1>
+
+{# Événements dont toutes les places sont prises par des réservations non annulées #}
+<table class="table">
+    <thead>
+        <tr>
+            <th>{{ 'form.titre'|trans }}</th>
+            <th>{{ 'event.date'|trans }}</th>
+            <th>{{ 'event.place'|trans }}</th>
+            <th>{{ 'event.category'|trans }}</th>
+            <th>{{ 'form.nb_places'|trans }}</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for evenement in evenements %}
+        <tr>
+            <td><a href="{{ path('app_evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a></td>
+            <td>{{ evenement.date|date('d/m/Y H:i') }}</td>
+            <td>{{ evenement.lieu }}</td>
+            <td>{{ evenement.categorie.nom }}</td>
+            <td>{{ evenement.nbPlaces }}</td>
+            <td>
+                <a class="btn btn-sm btn-info" href="{{ path('super_admin_reservations', {id: evenement.id}) }}">{{ 'super.reservations'|trans }}</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">{{ 'super.no_complets'|trans }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

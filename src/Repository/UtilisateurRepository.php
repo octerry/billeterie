@@ -20,6 +20,24 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
     }
 
     /**
+     * Requête personnalisée (SUPER_ADMIN) : utilisateurs inscrits aujourd'hui
+     * (entre aujourd'hui 00:00 inclus et demain 00:00 exclu), du plus récent au plus ancien.
+     *
+     * @return Utilisateur[]
+     */
+    public function findInscritsAujourdhui(): array
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.dateInscription >= :debut')
+            ->andWhere('u.dateInscription < :fin')
+            ->setParameter('debut', new \DateTime('today'))
+            ->setParameter('fin', new \DateTime('tomorrow'))
+            ->orderBy('u.dateInscription', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Re-hache automatiquement le mot de passe si l'algorithme de hachage a évolué.
      */
     public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
