@@ -15,7 +15,7 @@
 
         <p><strong>{{ 'event.date'|trans }} :</strong> {{ evenement.date|date('d/m/Y H:i') }}</p>
         <p><strong>{{ 'event.place'|trans }} :</strong> {{ evenement.lieu }}</p>
-        <p><strong>{{ 'event.price'|trans }} :</strong> {% include 'partials/_prix.html.twig' %}</p>
+        <p><strong>{{ 'event.price'|trans }} :</strong> {{ evenement.prix|number_format(2, ',', ' ') }} €</p>
         {# Traduction ICU : gère "aucune place", "1 place" et "plusieurs places" #}
         <p><strong>{{ 'event.remaining'|trans({count: evenement.placesRestantes}) }}</strong></p>
 

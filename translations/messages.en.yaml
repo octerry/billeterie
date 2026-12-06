@@ -1,57 +1,54 @@
-# English translations of the interface texts ("messages" domain).
-# Validation messages are in validators.en.yaml,
-# the number of remaining seats (ICU) is in messages+intl-icu.en.yaml.
+# English translations of the interface texts
 
 app:
-  name: "Ticketing"
+  name: "Billeterie"
 
 nav:
   home: "Home"
-  my_reservations: "My bookings"
+  add: "add"
+  my_reservations: "My reservations"
   my_account: "My account"
-  admin_events: "Manage events"
-  admin_categories: "Manage categories"
+  admin_events: "Admin events"
+  admin_categories: "Admin categories"
   login: "Log in"
   logout: "Log out"
   register: "Sign up"
 
 home:
-  title: "Upcoming events"
-  all: "All"
-  none: "No upcoming events for now."
+  all: "all"
+  none: "No event to display"
 
 event:
-  date: "Date"
-  place: "Venue"
-  price: "Price"
-  category: "Category"
-  free: "Free"
-  past: "This event has already taken place."
+  date: "date"
+  place: "place"
+  price: "price"
+  category: "category"
+  past: "This event is passed"
   new: "New event"
-  edit: "Edit"
-  delete: "Delete"
-  confirm_delete: "Do you really want to delete this event?"
+  edit: "edit"
+  delete: "delete"
+  confirm_delete: "confirm deletion"
 
 category:
   new: "New category"
-  edit: "Edit"
-  delete: "Delete"
-  confirm_delete: "Do you really want to delete this category?"
-  none: "No categories."
+  edit: "edit"
+  delete: "delete"
+  confirm_delete: "confirm deletion"
+  none: "none"
   events_count: "Number of events"
 
 reservation:
-  book: "Book"
-  login_to_book: "Log in to book"
-  event: "Event"
-  places: "Number of seats"
-  amount: "Amount"
-  booked_at: "Booking date"
-  state: "Status"
-  state_active: "Confirmed"
-  state_cancelled: "Cancelled"
-  cancel: "Cancel"
-  none: "You don't have any bookings yet."
+  book: "book"
+  login_to_book: "Login to book this reservation"
+  event: "event"
+  places: "places"
+  amount: "amout"
+  booked_at: "booked amout"
+  state: "state"
+  state_active: "confirmed"
+  state_cancelled: "cancelled"
+  cancel: "cancel"
+  none: "You don't have reservation for now"
 
 account:
   hello: "Hello %prenom%!"
@@ -60,7 +57,7 @@ account:
   change_password: "Change password"
 
 admin:
-  add: "Add"
+  add: "add"
 
 super:
   complets: "Sold-out events"
@@ -68,76 +65,73 @@ super:
   inscrits: "Registered today"
   no_inscrits: "No users registered today."
   inscription_time: "Registration time"
-  reservations: "Bookings"
-  user: "User"
+  reservations: "reservations"
+  user: "user"
 
 form:
-  nom: "Last name"
-  prenom: "First name"
-  email: "Email"
-  password: "Password"
-  new_password: "New password"
-  confirm_password: "Confirm password"
+  titre: "title"
+  nom: "name"
+  prenom: "first name"
+  email: "email"
+  password: "password"
+  new_password: "new password"
+  confirm_password: "confirm password"
   agree_terms: "I accept the terms of use"
-  titre: "Title"
-  description: "Description"
-  date: "Date and time"
-  lieu: "Venue"
-  nb_places: "Number of seats"
-  prix: "Price"
-  categorie: "Category"
+  description: "description"
+  date: "date"
+  lieu: "place"
+  nb_places: "number of places"
+  prix: "price"
+  categorie: "category"
   categorie_placeholder: "Choose a category"
-  affiche: "Poster (JPEG, PNG or WebP, 2 MB max.)"
-  save: "Save"
-  back: "Back"
+  affiche: "poster"
+  category: "category"
+  save: "save"
+  back: "back"
 
 security:
-  title: "Log in"
+  title: "Log in!"
+  heading: "Please sign in"
   sign_in: "Sign in"
-  logged_as: "You are logged in as %email%."
-  no_account: "No account yet?"
+  logged_as: "You are logged in as %email%,"
 
-register:
-  title: "Create an account"
-  submit: "Sign up"
+register: "register"
 
 flash:
-  form_invalid: "The form contains errors, please correct them."
-  csrf_invalid: "Invalid security token (CSRF), please try again."
+  form_invalid: "The given entries are invalid"
+  csrf_invalid: "Your CRSF token is invalid"
   reservation:
-    success: "Your booking has been saved."
-    past_event: "This event has already taken place, booking is not possible."
-    not_enough_places: "There are not enough seats left for this event."
-    cancelled: "Your booking has been cancelled."
-    cancel_impossible: "This booking cannot be cancelled."
+    past_event: "This event has already happend"
+    not_enough_places: "This event is full"
+    success: "Your reservation has been saved successfuly"
+    cancel_impossible: "You can't cancel this reservation"
+    cancelled: "Your reservation has been cancelled"
   event:
-    created: "The event has been created."
-    updated: "The event has been updated."
-    deleted: "The event has been deleted."
+    created: "The event has been successfuly created"
+    updated: "The event has been updated"
+    deleted: "The event has been deleted"
   category:
-    created: "The category has been created."
-    updated: "The category has been updated."
-    deleted: "The category has been deleted."
-    not_empty: "A category that still contains events cannot be deleted."
+    created: "The category has been created"
+    updated: "The category has been updated"
+    deleted: "The category has been deleted"
+    not_empty: "A category that still contains events cannot be deleted"
   user:
-    edit_success: "Your changes have been saved."
-    edit_fail: "Your changes could not be saved, please check the form."
+    edit_success: "The modification has been saved"
+    edit_fail: "Error, please retry later"
 
 error:
-  title: "Error"
-  back_home: "Back to home"
   default:
-    title: "An error occurred"
-    text: "An unexpected error occurred. Please try again later."
+    title: "Error"
+    text: "An error occured"
   e403:
-    title: "Error 403 - Forbidden"
-    text: "You are not allowed to access this page."
+    title: "Error 403 - forbidden"
+    text: "You are not allowed to access this page"
   e404:
-    title: "Error 404 - Page not found"
-    text: "The page you are looking for does not exist."
+    title: "Error 404 - not found"
+    text: "The page you are looking for does not exist"
   e418:
-    title: "Error 418 - I'm a teapot"
-    text: "WOW! A TEAPOT!!!"
+    title: "Error 418 - I am a teapot"
+    text: "WOW ! a teapot"
   e500:
-    title: "Error 500 - Server error"
-    text: "The server could not process your request."
+    title: "Error 500 - server"
+    text: "The server failed handling this request"

@@ -3,13 +3,13 @@
 
 categorie:
   nom:
-    not_blank: "Le nom de la catégorie est obligatoire."
-    max_length: "Le nom ne doit pas dépasser {{ limit }} caractères."
+    not_blank: "Le nom ne peux pas être vide"
+    max_length: "Wow, votre nom est très grand mais nous n'avons pas la place"
 
 evenement:
   titre:
-    not_blank: "Le titre est obligatoire."
-    max_length: "Le titre ne doit pas dépasser {{ limit }} caractères."
+    not_blank: "Le titre ne peux pas rester vide"
+    max_length: "Vous avez atteint la limite de charactères pour le titre"
   date:
     not_null: "La date de l'événement est obligatoire."
   lieu:
@@ -19,10 +19,10 @@ evenement:
     not_null: "Le nombre de places est obligatoire."
     positive: "Le nombre de places doit être supérieur à 0."
   prix:
-    not_null: "Le prix est obligatoire."
-    positive_or_zero: "Le prix ne peut pas être négatif."
+    not_null: "Le prix ne peux pas rester nul"
+    positive_or_zero: "Le prix ne peux pas être négatif"
   categorie:
-    not_null: "Veuillez choisir une catégorie."
+    not_null: "La catégorie ne peux pas rester nul"
   affiche:
     not_null: "L'affiche est obligatoire."
     max_size: "L'affiche est trop lourde ({{ size }} {{ suffix }}). Taille maximale : {{ limit }} {{ suffix }}."
@@ -30,20 +30,20 @@ evenement:
 
 reservation:
   nb_places:
-    not_null: "Veuillez indiquer un nombre de places."
-    positive: "Le nombre de places doit être supérieur à 0."
+    not_null: "Le nombre de places ne peux pas rester nul"
+    positive: "Le nombre de places doit être positif"
 
 utilisateur:
   nom:
-    not_blank: "Le nom est obligatoire."
-    max_length: "Le nom ne doit pas dépasser {{ limit }} caractères."
+    not_blank: "Le nom rentré ne peux pas rester vide"
+    max_length: "Wow c'est immense, on a pas la taille pour votre nom de famille"
   prenom:
-    not_blank: "Le prénom est obligatoire."
-    max_length: "Le prénom ne doit pas dépasser {{ limit }} caractères."
+    not_blank: "Le prénom rentré ne peux peux pas rester vide"
+    max_length: "On peut pas tenir un prénom aussi long, vous devriez appeler Guiness World Record"
   email:
-    not_blank: "L'email est obligatoire."
-    invalid: "L'adresse email n'est pas valide."
-    max_length: "L'email ne doit pas dépasser {{ limit }} caractères."
+    not_blank: "L'email rentré ne peux pas rester vide"
+    invalid: "L'email rentré est invalide"
+    max_length: "Désolé mais faudra raccourcir votre mail"
     unique: "Un compte existe déjà avec cette adresse email."
   password:
     not_blank: "Le mot de passe est obligatoire."

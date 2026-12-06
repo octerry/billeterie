@@ -2,13 +2,13 @@
 
 categorie:
   nom:
-    not_blank: "The category name is required."
-    max_length: "The name must not exceed {{ limit }} characters."
+    not_blank: "The name entry cannot be left empty"
+    max_length: "Wow this is a big name, we don't have enough place sorry"
 
 evenement:
   titre:
-    not_blank: "The title is required."
-    max_length: "The title must not exceed {{ limit }} characters."
+    not_blank: "The title entry cannot be left empty"
+    max_length: "Wow this is a big name, we don't have enough place sorry"
   date:
     not_null: "The event date is required."
   lieu:
@@ -18,10 +18,10 @@ evenement:
     not_null: "The number of seats is required."
     positive: "The number of seats must be greater than 0."
   prix:
-    not_null: "The price is required."
-    positive_or_zero: "The price cannot be negative."
+    not_null: "The price entry cannot be null"
+    positive_or_zero: "The price cannot be negative"
   categorie:
-    not_null: "Please choose a category."
+    not_null: "The category entry cannot be null"
   affiche:
     not_null: "The poster is required."
     max_size: "The poster is too large ({{ size }} {{ suffix }}). Maximum size: {{ limit }} {{ suffix }}."
@@ -29,20 +29,20 @@ evenement:
 
 reservation:
   nb_places:
-    not_null: "Please enter a number of seats."
-    positive: "The number of seats must be greater than 0."
+    not_null: "The places number entry cannot be null"
+    positive: "The places number need to be positive"
 
 utilisateur:
   nom:
-    not_blank: "The last name is required."
-    max_length: "The last name must not exceed {{ limit }} characters."
+    not_blank: "The lastname entry cannot be left empty"
+    max_length: "You reached the max length for a lastname"
   prenom:
-    not_blank: "The first name is required."
-    max_length: "The first name must not exceed {{ limit }} characters."
+    not_blank: "The firstname entry cannot be left empty"
+    max_length: "You reached the max length for a firstname"
   email:
-    not_blank: "The email is required."
-    invalid: "The email address is not valid."
-    max_length: "The email must not exceed {{ limit }} characters."
+    not_blank: "The email entry cannot be left empty"
+    invalid: "The given email is invalid"
+    max_length: "You reached the max length for an email"
     unique: "An account already exists with this email address."
   password:
     not_blank: "The password is required."

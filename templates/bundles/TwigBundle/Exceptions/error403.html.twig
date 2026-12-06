@@ -1,10 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{# Page d'erreur personnalisée (e403), textes traduits #}
 {% block title %}{{ 'error.e403.title'|trans }}{% endblock %}
 
 {% block body %}
 <h1>{{ 'error.e403.title'|trans }}</h1>
 <p>{{ 'error.e403.text'|trans }}</p>
-<a class="btn btn-primary" href="{{ path('app_home') }}">{{ 'error.back_home'|trans }}</a>
 {% endblock %}

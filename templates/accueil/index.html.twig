@@ -3,7 +3,7 @@
 {% block title %}{{ 'nav.home'|trans }}{% endblock %}
 
 {% block body %}
-<h1>{{ 'home.title'|trans }}</h1>
+<h1>{{ 'app.name'|trans }}</h1>
 
 {# Filtre par catégorie #}
 <nav class="mb-4">
@@ -27,7 +27,7 @@
                         <h5 class="card-title">{{ evenement.titre }}</h5>
                         <p class="mb-1">{{ evenement.date|date('d/m/Y H:i') }}</p>
                         <p class="mb-1">{{ evenement.lieu }}</p>
-                        <p class="mb-1">{% include 'partials/_prix.html.twig' %}</p>
+                        <p class="mb-1">{{ evenement.prix|number_format(2, ',', ' ') }} €</p>
                         <span class="badge bg-secondary">{{ evenement.categorie.nom }}</span>
                     </div>
                 </div>

@@ -1,6 +1,0 @@
-{# Affiche le prix de la variable "evenement" ("Gratuit" si 0) #}
-{% if evenement.prix > 0 %}
-    {{ evenement.prix|number_format(2, ',', ' ') }} €
-{% else %}
-    {{ 'event.free'|trans }}
-{% endif %}
