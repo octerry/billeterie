@@ -1,0 +1,111 @@
+app :
+  name : Billeterie
+flash :
+  reservation :
+    past_event : Cet evenement est déjà passé
+    not_enough_places : Cet evenement est plein
+    success : Votre réservation a bien été enregistrée
+    cancel_impossible : Vous ne pouvez pas annuler cette réservation
+    cancelled : Votre réservation a été annulée
+  event :
+    created : L'evenement a bien été créé
+    update : L'evenement a été mis à jour
+    deleted : L'evenement a été supprimé
+  user :
+    edit_success : Les modifications ont bien été enregistrées
+    edit_fail : Erreur, réessayez plus tard
+  form_invalid : Les informations rentrées sont éronnées
+  csrf_invalid : Votre token CRSF est invalide
+categorie :
+  nom : 
+    not_blank : Le nom ne peux pas être vide
+    max_length : Wow, votre nom est très grand mais nous n'avons pas la place
+  edit : modifier
+  confirm_delete : confirmer la suppression
+  delete : supprimer
+  none : aucun
+  new : Nouvelle catégorie
+evenement : 
+  titre :
+    not_blank : Le titre ne peux pas rester vide
+    max_length : Vous avez atteint la limite de charactères pour le titre
+  prix :
+    not_null : Le prix ne peux pas rester nul
+    positive_or_zero : Le prix ne peux pas être négatif
+  categorie :
+    not_null : La catégorie ne peux pas rester nul
+reservation :
+  nb_places :
+    not_null : Le nombre de places ne peux pas rester nul
+    positive : Le nombre de places doit être positif
+  book : réserver
+  login_to_book : Connectez vous pour réserver
+  event : évenement
+  places : places
+  amount : quantité
+  booked_at : réservé à
+  state : état
+  none : Vous n'avez pas de réservation pour le moment
+  state_cancelled : annulé
+  cancel : annuler
+utilisateur :
+  nom :
+    not_blank : Le nom rentré ne peux pas rester vide
+    max_length : Wow c'est immense, on a pas la taille pour votre nom de famille
+  prenom :
+    not_blank : Le prénom rentré ne peux peux pas rester vide
+    max_length : On peut pas tenir un prénom aussi long, vous devriez appeler Guiness World Record
+  email :
+    not_blank : L'email rentré ne peux pas rester vide
+    invalid : L'email rentré est invalide
+    max_length : Désolé mais faudra raccourcir votre mail
+home :
+  none : Aucun évenemnt pour le moment
+  all : tous
+nav :
+  home : Accueil
+  add : ajouter
+  admin_categories : Catégories admin
+  admin events : Evenements admin
+  my_reservations : Mes réservations
+form :
+  titre : titre
+  nom : nom
+  date : date
+  save : sauvegarder
+  back : retour
+  category : categorie
+  events_count : Nombre d'évenements
+admin :
+  add : ajouter
+event :
+  edit : modifier
+  date : date
+  place : place
+  price : prix
+  remaining : restant
+  past : Cet évenement est déjà passé
+  confirm_delete : confirmer la suppression
+  delete : supprimer
+  new : Nouvel evenement
+  free : gratuit
+super :
+  reservations : réservations
+  user : utilisateur
+error :
+  default :
+    title : Erreurr
+    text : Une erreur est arrivé
+  e403 :
+    title : Error 403 - forbidden
+    text : Vous n'êtes pas autorisé à accéder à cette page
+  e404 :
+    title : Error 404 - not found
+    text : La page que vous recherchez n'existe pas
+  e418 :
+    title : Error 418 - I am a teapot
+    text : WOW ! UNE THEIERE !!!
+  e500 :
+    title : Error 500 - serveur
+    text : Le serveur a échoué à traiter votre demande
+register : Créer un compte

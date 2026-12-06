@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/admin/evenement')]
 #[IsGranted('ROLE_ADMIN')]
@@ -34,7 +35,7 @@ class EvenementController extends AbstractController
 
     /** Ajout d'un événement */
     #[Route('/nouveau', name: 'admin_evenement_new')]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    public function new(Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         $evenement = new Evenement();
         $form = $this->createForm(EvenementType::class, $evenement, ['is_new' => true]);
@@ -46,10 +47,10 @@ class EvenementController extends AbstractController
                 $em->persist($evenement);
                 $em->flush();
 
-                $this->addFlash('success', 'flash.event.created');
+                $this->addFlash('success', $translator->trans('flash.event.created'));
                 return $this->redirectToRoute('admin_evenement_index');
             }
-            $this->addFlash('danger', 'flash.form_invalid');
+            $this->addFlash('danger', $translator->trans('flash.form_invalid'));
         }
 
         return $this->render('admin/evenement/new.html.twig', ['form' => $form]);
@@ -57,7 +58,7 @@ class EvenementController extends AbstractController
 
     /** Modification d'un événement */
     #[Route('/{id}/modifier', name: 'admin_evenement_edit', requirements: ['id' => '\d+'])]
-    public function edit(Evenement $evenement, Request $request, EntityManagerInterface $em): Response
+    public function edit(Evenement $evenement, Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         $form = $this->createForm(EvenementType::class, $evenement);
         $form->handleRequest($request);
@@ -75,10 +76,10 @@ class EvenementController extends AbstractController
                 }
                 $em->flush();
 
-                $this->addFlash('success', 'flash.event.updated');
+                $this->addFlash('success', $translator->trans('flash.event.updated'));
                 return $this->redirectToRoute('admin_evenement_index');
             }
-            $this->addFlash('danger', 'flash.form_invalid');
+            $this->addFlash('danger', $translator->trans('flash.form_invalid'));
         }
 
         return $this->render('admin/evenement/edit.html.twig', [
@@ -89,14 +90,14 @@ class EvenementController extends AbstractController
 
     /** Suppression d'un événement (l'affiche est supprimée par App\EventListener\EvenementAfficheListener) */
     #[Route('/{id}/supprimer', name: 'admin_evenement_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
-    public function delete(Evenement $evenement, Request $request, EntityManagerInterface $em): Response
+    public function delete(Evenement $evenement, Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         if ($this->isCsrfTokenValid('delete' . $evenement->getId(), $request->getPayload()->getString('_token'))) {
             $em->remove($evenement);
             $em->flush();
-            $this->addFlash('success', 'flash.event.deleted');
+            $this->addFlash('success', $translator->trans('flash.event.deleted'));
         } else {
-            $this->addFlash('danger', 'flash.csrf_invalid');
+            $this->addFlash('danger', $translator->trans('flash.csrf_invalid'));
         }
 
         return $this->redirectToRoute('admin_evenement_index');

@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** Administration des catégories (ROLE_ADMIN, et donc aussi ROLE_SUPER_ADMIN) */
 #[Route('/admin/categorie')]
@@ -28,7 +29,7 @@ class CategorieController extends AbstractController
 
     /** Ajout d'une catégorie */
     #[Route('/nouveau', name: 'admin_categorie_new')]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    public function new(Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         $categorie = new Categorie();
         $form = $this->createForm(CategorieType::class, $categorie);
@@ -39,10 +40,10 @@ class CategorieController extends AbstractController
                 $em->persist($categorie);
                 $em->flush();
 
-                $this->addFlash('success', 'flash.category.created');
+                $this->addFlash('success', $translator->trans('flash.category.created'));
                 return $this->redirectToRoute('admin_categorie_index');
             }
-            $this->addFlash('danger', 'flash.form_invalid');
+            $this->addFlash('danger', $translator->trans('flash.form_invalid'));
         }
 
         return $this->render('admin/categorie/new.html.twig', ['form' => $form]);
@@ -50,7 +51,7 @@ class CategorieController extends AbstractController
 
     /** Modification d'une catégorie */
     #[Route('/{id}/modifier', name: 'admin_categorie_edit', requirements: ['id' => '\d+'])]
-    public function edit(Categorie $categorie, Request $request, EntityManagerInterface $em): Response
+    public function edit(Categorie $categorie, Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         $form = $this->createForm(CategorieType::class, $categorie);
         $form->handleRequest($request);
@@ -59,10 +60,10 @@ class CategorieController extends AbstractController
             if ($form->isValid()) {
                 $em->flush();
 
-                $this->addFlash('success', 'flash.category.updated');
+                $this->addFlash('success', $translator->trans('flash.category.updated'));
                 return $this->redirectToRoute('admin_categorie_index');
             }
-            $this->addFlash('danger', 'flash.form_invalid');
+            $this->addFlash('danger', $translator->trans('flash.form_invalid'));
         }
 
         return $this->render('admin/categorie/edit.html.twig', [
@@ -73,16 +74,16 @@ class CategorieController extends AbstractController
 
     /**Suppression d'une catégorie (celui du cours mais adapté ici)*/
     #[Route('/{id}/supprimer', name: 'admin_categorie_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
-    public function delete(Categorie $categorie, Request $request, EntityManagerInterface $em): Response
+    public function delete(Categorie $categorie, Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         if (!$this->isCsrfTokenValid('delete_categorie' . $categorie->getId(), $request->getPayload()->getString('_token'))) {
-            $this->addFlash('danger', 'flash.csrf_invalid');
+            $this->addFlash('danger', $translator->trans('flash.csrf_invalid'));
         } elseif (!$categorie->getEvenements()->isEmpty()) {
-            $this->addFlash('danger', 'flash.category.not_empty');
+            $this->addFlash('danger', $translator->trans('flash.category.not_empty'));
         } else {
             $em->remove($categorie);
             $em->flush();
-            $this->addFlash('success', 'flash.category.deleted');
+            $this->addFlash('success', $translator->trans('flash.category.deleted'));
         }
 
         return $this->redirectToRoute('admin_categorie_index');

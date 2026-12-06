@@ -12,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class AccueilController extends AbstractController
 {
@@ -34,7 +35,7 @@ class AccueilController extends AbstractController
 
     /** Fiche événement + formulaire de réservation */
     #[Route('/evenement/{id}', name: 'app_evenement_show', requirements: ['id' => '\d+'])]
-    public function show(Evenement $evenement, Request $request, EntityManagerInterface $em): Response
+    public function show(Evenement $evenement, Request $request, EntityManagerInterface $em, TranslatorInterface $translator): Response
     {
         $reservation = new Reservation();
         $form = $this->createForm(ReservationType::class, $reservation);
@@ -45,9 +46,9 @@ class AccueilController extends AbstractController
             $this->denyAccessUnlessGranted('ROLE_USER');
 
             if ($evenement->getDate() < new \DateTimeImmutable()) {
-                $this->addFlash('danger', 'flash.reservation.past_event');
+                $this->addFlash('danger', $translator->trans('flash.reservation.past_event'));
             } elseif ($reservation->getNbPlaces() > $evenement->getPlacesRestantes()) {
-                $this->addFlash('danger', 'flash.reservation.not_enough_places');
+                $this->addFlash('danger', $translator->trans('flash.reservation.not_enough_places'));
             } else {
                 // L'utilisateur connecté est attribué automatiquement
                 $reservation->setUtilisateur($this->getUser());
@@ -55,7 +56,7 @@ class AccueilController extends AbstractController
                 $em->persist($reservation);
                 $em->flush();
 
-                $this->addFlash('success', 'flash.reservation.success');
+                $this->addFlash('success', $translator->trans('flash.reservation.success'));
                 return $this->redirectToRoute('app_mes_reservations');
             }
         }
