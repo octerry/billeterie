@@ -1,27 +1,29 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello UtilisateurController!{% endblock %}
+{% block title %}{{ 'nav.my_account'|trans }}{% endblock %}
 
 {% block body %}
-{% if app.user %}
-    <div class="example-wrapper">
-        <h1>Bonjour {{ app.user.prenom }} !</h1>
+<h1>{{ 'account.hello'|trans({'%prenom%': app.user.prenom}) }}</h1>
 
-        {{ form_errors(edittingForm) }}
-        
+<div class="row">
+    {# Modification du profil #}
+    <div class="col-md-6 mb-4">
+        <h2 class="h4">{{ 'account.profile'|trans }}</h2>
         {{ form_start(edittingForm) }}
             {{ form_row(edittingForm.nom) }}
             {{ form_row(edittingForm.prenom) }}
             {{ form_row(edittingForm.email) }}
-
-            <button type="submit" class="btn">Save</button>
+            <button type="submit" class="btn btn-primary">{{ 'form.save'|trans }}</button>
         {{ form_end(edittingForm) }}
+    </div>
 
+    {# Changement de mot de passe #}
+    <div class="col-md-6 mb-4">
+        <h2 class="h4">{{ 'account.password'|trans }}</h2>
         {{ form_start(passwordForm) }}
-            {{ form_row(passwordForm.plainPassword, {label:'Password'}) }}
-
-            <button type="submit" class="btn">Edit</button>
+            {{ form_row(passwordForm.plainPassword) }}
+            <button type="submit" class="btn btn-primary">{{ 'account.change_password'|trans }}</button>
         {{ form_end(passwordForm) }}
     </div>
-{% endif %}
+</div>
 {% endblock %}
