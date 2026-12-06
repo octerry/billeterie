@@ -47,6 +47,3 @@ utilisateur:
   password:
     not_blank: "The password is required."
     min_length: "The password must contain at least {{ limit }} characters."
-    mismatch: "The two passwords do not match."
-  agree_terms:
-    is_true: "You must accept the terms of use."

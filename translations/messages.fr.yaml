@@ -53,8 +53,6 @@ reservation:
 account:
   hello: "Bonjour %prenom% !"
   profile: "Mon profil"
-  password: "Mot de passe"
-  change_password: "Changer le mot de passe"
 
 admin:
   add: "ajouter"
@@ -74,9 +72,6 @@ form:
   prenom: "prénom"
   email: "email"
   password: "mot de passe"
-  new_password: "nouveau mot de passe"
-  confirm_password: "confirmer le mot de passe"
-  agree_terms: "J'accepte les conditions d'utilisation"
   description: "description"
   date: "date"
   lieu: "lieu"
@@ -129,9 +124,6 @@ error:
   e404:
     title: "Error 404 - not found"
     text: "La page que vous recherchez n'existe pas"
-  e418:
-    title: "Error 418 - I am a teapot"
-    text: "WOW ! UNE THEIERE !!!"
   e500:
     title: "Error 500 - serveur"
     text: "Le serveur a échoué à traiter votre demande"

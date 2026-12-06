@@ -48,6 +48,3 @@ utilisateur:
   password:
     not_blank: "Le mot de passe est obligatoire."
     min_length: "Le mot de passe doit contenir au moins {{ limit }} caractères."
-    mismatch: "Les deux mots de passe ne correspondent pas."
-  agree_terms:
-    is_true: "Vous devez accepter les conditions d'utilisation."

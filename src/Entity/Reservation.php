@@ -26,7 +26,7 @@ class Reservation
     #[ORM\JoinColumn(nullable: false)]
     private ?Evenement $evenement = null;
 
-    /*Nombre de places réservées (spectacle flopesque ou pas flopesque, tel est la question)*/
+    /*Nombre de places réservées*/
     #[ORM\Column]
     #[Assert\NotNull(message: 'reservation.nb_places.not_null')]
     #[Assert\Positive(message: 'reservation.nb_places.positive')]

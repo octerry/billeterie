@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-/** Pages réservées au ROLE_SUPER_ADMIN (comme un admin mais c'est batman genre)*/
+/** Pages réservées au ROLE_SUPER_ADMIN, qui hérite aussi des droits du ROLE_ADMIN*/
 #[Route('/super-admin')]
 #[IsGranted('ROLE_SUPER_ADMIN')]
 final class SuperAdminController extends AbstractController

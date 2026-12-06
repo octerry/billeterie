@@ -63,6 +63,13 @@
     </nav>
 
     <main class="container my-4">
+        {# Messages flash : succès (success) ou échec (danger) des actions, déjà traduits dans les contrôleurs #}
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ type }}" role="alert">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+
         {% block body %}{% endblock %}
     </main>
 </body>

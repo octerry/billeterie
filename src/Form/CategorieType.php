@@ -26,4 +26,3 @@ class CategorieType extends AbstractType
     }
 }
 
-/*il est beau et tout concit hehe*/

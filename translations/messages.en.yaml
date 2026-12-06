@@ -53,8 +53,6 @@ reservation:
 account:
   hello: "Hello %prenom%!"
   profile: "My profile"
-  password: "Password"
-  change_password: "Change password"
 
 admin:
   add: "add"
@@ -74,9 +72,6 @@ form:
   prenom: "first name"
   email: "email"
   password: "password"
-  new_password: "new password"
-  confirm_password: "confirm password"
-  agree_terms: "I accept the terms of use"
   description: "description"
   date: "date"
   lieu: "place"
@@ -129,9 +124,6 @@ error:
   e404:
     title: "Error 404 - not found"
     text: "The page you are looking for does not exist"
-  e418:
-    title: "Error 418 - I am a teapot"
-    text: "WOW ! a teapot"
   e500:
     title: "Error 500 - server"
     text: "The server failed handling this request"

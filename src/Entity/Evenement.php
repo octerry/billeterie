@@ -71,7 +71,7 @@ class Evenement
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
-        // Date de création stockée automatiquement (c'est genial)
+        // Date de création stockée automatiquement
         $this->dateCreation = new \DateTime();
     }
 
@@ -209,7 +209,7 @@ class Evenement
     public function removeReservation(Reservation $reservation): static
     {
         if ($this->reservations->removeElement($reservation)) {
-            // Remet l'événement à null côté réservation (sauf s'il a déjà changé du coup...)
+            // Remet l'événement à null côté réservation (sauf s'il a déjà changé)
             if ($reservation->getEvenement() === $this) {
                 $reservation->setEvenement(null);
             }
