@@ -16,7 +16,7 @@ nav:
 
 home:
   all: "tous"
-  none: "Aucun évenemnt pour le moment"
+  none: "Aucun évenement pour le moment"
 
 event:
   date: "date"
@@ -42,13 +42,13 @@ reservation:
   login_to_book: "Connectez vous pour réserver"
   event: "évenement"
   places: "places"
-  amount: "quantité"
+  amount: "total"
   booked_at: "réservé à"
   state: "état"
   state_active: "confirmée"
   state_cancelled: "annulé"
   cancel: "annuler"
-  none: "Vous n'avez pas de réservation pour le moment"
+  none: "Aucune réservation pour le moment"
 
 account:
   hello: "Bonjour %prenom% !"
