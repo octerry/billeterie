@@ -1,0 +1,9 @@
+# Traductions au format ICU
+
+event:
+  remaining: >-
+    {count, plural,
+      =0    {Plus aucune place disponible}
+      one   {Plus qu'une seule place disponible}
+      other {# places restantes}
+    }

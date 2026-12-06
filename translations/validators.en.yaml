@@ -1,0 +1,52 @@
+# Error messages of the validation constraints ("validators" domain).
+
+categorie:
+  nom:
+    not_blank: "The category name is required."
+    max_length: "The name must not exceed {{ limit }} characters."
+
+evenement:
+  titre:
+    not_blank: "The title is required."
+    max_length: "The title must not exceed {{ limit }} characters."
+  date:
+    not_null: "The event date is required."
+  lieu:
+    not_blank: "The venue is required."
+    max_length: "The venue must not exceed {{ limit }} characters."
+  nb_places:
+    not_null: "The number of seats is required."
+    positive: "The number of seats must be greater than 0."
+  prix:
+    not_null: "The price is required."
+    positive_or_zero: "The price cannot be negative."
+  categorie:
+    not_null: "Please choose a category."
+  affiche:
+    not_null: "The poster is required."
+    max_size: "The poster is too large ({{ size }} {{ suffix }}). Maximum size: {{ limit }} {{ suffix }}."
+    mime_types: "Image format not allowed. Accepted formats: JPEG, PNG, WebP."
+
+reservation:
+  nb_places:
+    not_null: "Please enter a number of seats."
+    positive: "The number of seats must be greater than 0."
+
+utilisateur:
+  nom:
+    not_blank: "The last name is required."
+    max_length: "The last name must not exceed {{ limit }} characters."
+  prenom:
+    not_blank: "The first name is required."
+    max_length: "The first name must not exceed {{ limit }} characters."
+  email:
+    not_blank: "The email is required."
+    invalid: "The email address is not valid."
+    max_length: "The email must not exceed {{ limit }} characters."
+    unique: "An account already exists with this email address."
+  password:
+    not_blank: "The password is required."
+    min_length: "The password must contain at least {{ limit }} characters."
+    mismatch: "The two passwords do not match."
+  agree_terms:
+    is_true: "You must accept the terms of use."

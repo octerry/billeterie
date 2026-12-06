@@ -1,111 +1,143 @@
-app :
-  name : Billeterie
-flash :
-  reservation :
-    past_event : This event has already happend
-    not_enough_places : This event is full
-    success : Your reservation has been saved successfuly
-    cancel_impossible : You can't cancel this reservation
-    cancelled : Your reservation has been cancelled
-  event :
-    created : The event has been successfuly created
-    update : The event has been updated
-    deleted : The event has been deleted
-  user :
-    edit_success : The modification has been saved
-    edit_fail : Error, please retry later
-  form_invalid : The given entries are invalid
-  csrf_invalid : Your CRSF token is invalid
-categorie :
-  nom : 
-    not_blank : The name entry cannot be left empty
-    max_length : Wow this is a big name, we don't have enough place sorry
-  edit : edit
-  confirm_delete : confirm deletion
-  delete : delete
-  none : none
-  new : New category
-evenement : 
-  titre :
-    not_blank : The title entry cannot be left empty
-    max_length : Wow this is a big name, we don't have enough place sorry
-  prix :
-    not_null : The price entry cannot be null
-    positive_or_zero : The price cannot be negative
-  categorie :
-    not_null : The category entry cannot be null
-reservation :
-  nb_places :
-    not_null : The places number entry cannot be null
-    positive : The places number need to be positive
-  book : book
-  login_to_book : Login to book this reservation
-  event : event
-  places : places
-  amour : amout
-  booked_at : booked amout
-  state : state
-  none : You don't have reservation for now
-  state_cancelled : cancelled
-  cancel : cancel
-utilisateur :
-  nom :
-    not_blank : The lastname entry cannot be left empty
-    max_length : You reached the max length for a lastname
-  prenom :
-    not_blank : The firstname entry cannot be left empty
-    max_length : You reached the max length for a firstname
-  email :
-    not_blank : The email entry cannot be left empty
-    invalid : The given email is invalid
-    max_length : You reached the max length for an email
-home :
-  none : No event to display
-  all : all
-nav :
-  home : Home
-  add : add
-  admin_categories : Admin categories
-  admin events : Admin events
-  my_reservations : My reservations
-form :
-  titre : title
-  nom : name
-  date : date
-  save : save
-  back : back
-  category : category
-  events_count : Number of events
-admin :
-  add : add
-event :
-  edit : edit
-  date : date
-  place : place
-  price : price
-  remaining : remaining
-  past : This event is passed
-  confirm_delete : confirm deletion
-  delete : delete
-  new : New event
-  free : free
-super :
-  reservations : reservations
-  user : user
-error :
-  default :
-    title : Error
-    text : An error occured
-  e403 :
-    title : Error 403 - forbidden
-    text : You are not allowed to access this page
-  e404 :
-    title : Error 404 - not found
-    text : The page you are looking for does not exist
-  e418 :
-    title : Error 418 - I am a teapot
-    text : WOW ! a teapot
-  e500 :
-    title : Error 500 - server
-    text : The server failed handling this request
-register : register
+# English translations of the interface texts ("messages" domain).
+# Validation messages are in validators.en.yaml,
+# the number of remaining seats (ICU) is in messages+intl-icu.en.yaml.
+
+app:
+  name: "Ticketing"
+
+nav:
+  home: "Home"
+  my_reservations: "My bookings"
+  my_account: "My account"
+  admin_events: "Manage events"
+  admin_categories: "Manage categories"
+  login: "Log in"
+  logout: "Log out"
+  register: "Sign up"
+
+home:
+  title: "Upcoming events"
+  all: "All"
+  none: "No upcoming events for now."
+
+event:
+  date: "Date"
+  place: "Venue"
+  price: "Price"
+  category: "Category"
+  free: "Free"
+  past: "This event has already taken place."
+  new: "New event"
+  edit: "Edit"
+  delete: "Delete"
+  confirm_delete: "Do you really want to delete this event?"
+
+category:
+  new: "New category"
+  edit: "Edit"
+  delete: "Delete"
+  confirm_delete: "Do you really want to delete this category?"
+  none: "No categories."
+  events_count: "Number of events"
+
+reservation:
+  book: "Book"
+  login_to_book: "Log in to book"
+  event: "Event"
+  places: "Number of seats"
+  amount: "Amount"
+  booked_at: "Booking date"
+  state: "Status"
+  state_active: "Confirmed"
+  state_cancelled: "Cancelled"
+  cancel: "Cancel"
+  none: "You don't have any bookings yet."
+
+account:
+  hello: "Hello %prenom%!"
+  profile: "My profile"
+  password: "Password"
+  change_password: "Change password"
+
+admin:
+  add: "Add"
+
+super:
+  complets: "Sold-out events"
+  no_complets: "No sold-out events."
+  inscrits: "Registered today"
+  no_inscrits: "No users registered today."
+  inscription_time: "Registration time"
+  reservations: "Bookings"
+  user: "User"
+
+form:
+  nom: "Last name"
+  prenom: "First name"
+  email: "Email"
+  password: "Password"
+  new_password: "New password"
+  confirm_password: "Confirm password"
+  agree_terms: "I accept the terms of use"
+  titre: "Title"
+  description: "Description"
+  date: "Date and time"
+  lieu: "Venue"
+  nb_places: "Number of seats"
+  prix: "Price"
+  categorie: "Category"
+  categorie_placeholder: "Choose a category"
+  affiche: "Poster (JPEG, PNG or WebP, 2 MB max.)"
+  save: "Save"
+  back: "Back"
+
+security:
+  title: "Log in"
+  sign_in: "Sign in"
+  logged_as: "You are logged in as %email%."
+  no_account: "No account yet?"
+
+register:
+  title: "Create an account"
+  submit: "Sign up"
+
+flash:
+  form_invalid: "The form contains errors, please correct them."
+  csrf_invalid: "Invalid security token (CSRF), please try again."
+  reservation:
+    success: "Your booking has been saved."
+    past_event: "This event has already taken place, booking is not possible."
+    not_enough_places: "There are not enough seats left for this event."
+    cancelled: "Your booking has been cancelled."
+    cancel_impossible: "This booking cannot be cancelled."
+  event:
+    created: "The event has been created."
+    updated: "The event has been updated."
+    deleted: "The event has been deleted."
+  category:
+    created: "The category has been created."
+    updated: "The category has been updated."
+    deleted: "The category has been deleted."
+    not_empty: "A category that still contains events cannot be deleted."
+  user:
+    edit_success: "Your changes have been saved."
+    edit_fail: "Your changes could not be saved, please check the form."
+
+error:
+  title: "Error"
+  back_home: "Back to home"
+  default:
+    title: "An error occurred"
+    text: "An unexpected error occurred. Please try again later."
+  e403:
+    title: "Error 403 - Forbidden"
+    text: "You are not allowed to access this page."
+  e404:
+    title: "Error 404 - Page not found"
+    text: "The page you are looking for does not exist."
+  e418:
+    title: "Error 418 - I'm a teapot"
+    text: "WOW! A TEAPOT!!!"
+  e500:
+    title: "Error 500 - Server error"
+    text: "The server could not process your request."
